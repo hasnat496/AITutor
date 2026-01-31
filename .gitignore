@@ -1,0 +1,11 @@
+# Ignore Python virtual environments
+
+.env
+venv/
+env/
+Lib/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.dll
