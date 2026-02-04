@@ -51,6 +51,13 @@ history_tutor_agent = Agent(
    
 )
 
+triage_agent1 = Agent(
+    name="Triage Agent",
+    instructions="You determine which agent to use based on the user's homework question",
+    handoffs=[history_tutor_agent, math_tutor_agent],
+     model=ollama_model,
+)
+
 
 async def homework_guardrail(ctx, agent, input_data):
     result = await Runner.run(guardrail_agent, input_data, context=ctx.context)
@@ -75,17 +82,14 @@ async def main():
    
     # Example 1: History question
     try:
+        #result = await Runner.run(triage_agent, "who was the first president of the united states?")
+        #print(result.final_output)       
         result = await Runner.run(triage_agent, "who was the first president of the united states?")
         print(result.final_output)
     except InputGuardrailTripwireTriggered as e:
-        print("Guardrail blocked this input:", e)
-
-    # Example 2: General/philosophical question
-    try:
-        result = await Runner.run(triage_agent, "What is the meaning of life?")
-        print(result.final_output)
-    except InputGuardrailTripwireTriggered as e:
-        print("Guardrail blocked this input:", e)
+        print("Guardrail blocked this input:", e) 
 
 if __name__ == "__main__":
     asyncio.run(main())
+
+    
